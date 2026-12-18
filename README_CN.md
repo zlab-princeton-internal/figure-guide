@@ -126,7 +126,7 @@ By [Zhuang Liu](https://liuzhuang13.github.io/).
 ## Plot（matplotlib）
 
 - Plot 默认使用 matplotlib。
-- 使用这个[模板](https://colab.research.google.com/drive/1qNRjVUKKWr_9oKR1StkBW4ojTWewuq2W?usp=sharing)制作图表。注意它使用刻度、字号、网格、图例等的方式。颜色可以更改。
+- 可以考虑使用这个[模板](https://colab.research.google.com/drive/1qNRjVUKKWr_9oKR1StkBW4ojTWewuq2W?usp=sharing)制作图表。注意它使用刻度、字号、网格、图例等的方式。颜色可以更改。
 - 折线图、scatter plot 等一般应该是宽略大于高的矩形，不要用正方形，更不要高大于宽。微微偏胖一点比较好看。
 - 折线图考虑加很淡的虚线网格作为背景，增加结构感，方便读者读取数值。
 - Y 轴刻度必须是整数。不要让 matplotlib 自动生成刻度值（如 30.3, 71.1, 96.9），手动设置为整数（如 30, 50, 70）。
