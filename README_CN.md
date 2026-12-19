@@ -64,16 +64,7 @@ By [Zhuang Liu](https://liuzhuang13.github.io/).
 
 - 尽量去掉无意义的分隔线和边框，可以用背景色块代替（参考 Fig. 1）。
 - 图内部不要太松散也不要太拥挤。箭头不要太长，box 和 box 之间不要隔太远。箭头应该基本填满两个 box 之间的空隙，不要出现"两个 box 隔很大一段空白、中间只有一小截箭头"的情况。
-- 大的 box（比如带颜色的 prompt 框）必须四面封闭，即使跨页也是。每一截都要看起来完整（见 [Fig. 7](#fig-7)）。
-
-<a id="fig-7"></a>
-
-> **Fig. 7** — 跨页 box 边界。**反例**（左）：跨页处缺上下边框。**正例**（右）：每一截都四面封闭。
->
-> <table><tr>
-> <td><img src="examples/bad_box_no_boundary.png" width="400"></td>
-> <td><img src="examples/good_box_with_boundary.png" width="400"></td>
-> </tr></table>
+- 大的 box（比如带颜色的 prompt 框）必须四面封闭，即使跨页也是。每一截都要看起来完整。
 
 ## Plot（matplotlib）
 
@@ -91,19 +82,54 @@ By [Zhuang Liu](https://liuzhuang13.github.io/).
 - 配色要反复调整，不要随意选。推荐配色：#483e8c、#1b76d2、#dc8969。也可以参考 DyT 和 MoCo 论文的配色方案，以及 Fig. 1 中的彩色背景块配色（实际使用可适当调浅）。
 - Heatmap 的配色不容易调好，下面是一个可参考的配色方案。
 
-> **Fig. 8** — Heatmap 配色参考（红黄绿方案）。From [WorldBench](https://arxiv.org/abs/2606.06538).
+> **Fig. 7** — Heatmap 配色参考（红黄绿方案）。From [WorldBench](https://arxiv.org/abs/2606.06538).
 >
 > <img src="examples/heatmap_example.png" width="450">
 
 ## 表格
 
 - 表格去掉所有竖线。大多数情况下表格不带竖线更好看。参考 Kaiming He 的论文，他的表格从不使用竖线。
+- 数字列设成一样的宽度，并且每列的表头和数字都居中，让表头正好在数字的正上方。用固定宽度、居中的列就能做到，例如 [MAE](https://arxiv.org/abs/2111.06377) 里的 `\newcolumntype{x}[1]{>{\centering\arraybackslash}p{#1pt}}`（配合 `\usepackage{array}`），然后每个数字列用 `x{40}`。
+
+> **Fig. 8** — 全错 vs. 全对。**反例**（左）：有竖线；行与行之间太紧；各列宽度不一，表头没有对准数字；表头和整行都加粗；每个词首字母大写；小数位数不统一；caption 在表格上方，而且和正文一样大。**正例**（右）：没有竖线；行距舒展；表头下方和底部用粗横线（`\shline`）；数字列等宽、居中；只有最好的结果加粗；统一保留一位小数；只大写该大写的；caption 在表格下方，字号更小。源文件：[反例](examples/bad_table.tex)、[正例](examples/good_table.tex)。
+>
+> <table><tr>
+> <td><img src="examples/bad_table.png" width="420"></td>
+> <td><img src="examples/good_table.png" width="360"></td>
+> </tr></table>
+
+<details>
+<summary>正例表格的 LaTeX 代码</summary>
+
+```latex
+% 用到下面的 \tablestyle、\shline 和上面的 x 列类型
+\begin{table}[t]
+{\tablestyle{4pt}{1.1}
+\begin{tabular}{lx{54}x{54}x{54}}
+method & top-1 acc. (\%) & params (M) & FLOPs (G) \\
+\shline
+ResNet-50 & 76.1 & 25.6 & 4.1 \\
+ViT-B & 81.8 & 86.6 & 17.6 \\
+ours & \textbf{83.1} & 28.4 & 4.5 \\
+\shline
+\end{tabular}}
+\caption{Comparison with previous methods on ImageNet.}
+\end{table}
+```
+
+</details>
+
 - 想让表格间距更整齐，可以考虑 [MAE](https://arxiv.org/abs/2111.06377) 里的这两个命令。`\tablestyle{4pt}{1.05}` 设置列间距和行距（同时居中、用小号字体）；`\shline` 画一条更粗的横线，例如放在表头下面。
 
 ```latex
-\newlength\savewidth\newcommand\shline{\noalign{\global\savewidth\arrayrulewidth
+% 更粗的横线，例如放在表头下面
+\newlength\savewidth
+\newcommand\shline{\noalign{\global\savewidth\arrayrulewidth
   \global\arrayrulewidth 1pt}\hline\noalign{\global\arrayrulewidth\savewidth}}
-\newcommand{\tablestyle}[2]{\setlength{\tabcolsep}{#1}\renewcommand{\arraystretch}{#2}\centering\footnotesize}
+
+% 列间距和行距，例如 \tablestyle{4pt}{1.05}
+\newcommand{\tablestyle}[2]{\setlength{\tabcolsep}{#1}%
+  \renewcommand{\arraystretch}{#2}\centering\footnotesize}
 ```
 
 ## Caption

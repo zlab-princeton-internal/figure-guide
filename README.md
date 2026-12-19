@@ -64,16 +64,7 @@ These two points are the most frequently repeated feedback. Get these right and 
 
 - Replace unnecessary dividing lines with colored background blocks (see Fig. 1).
 - Figures should not be too sparse or too crowded internally. Keep arrows short: they should roughly fill the gap between boxes. Avoid situations where two boxes are far apart with only a tiny arrow in between.
-- Large boxes (e.g., colored prompt blocks) must close on all four sides, even when split across pages. Each fragment should still look complete (see [Fig. 7](#fig-7)).
-
-<a id="fig-7"></a>
-
-> **Fig. 7** — Box boundary across page break. **Bad** (left): fragments missing top/bottom borders. **Good** (right): each fragment closed on all four sides.
->
-> <table><tr>
-> <td><img src="examples/bad_box_no_boundary.png" width="400"></td>
-> <td><img src="examples/good_box_with_boundary.png" width="400"></td>
-> </tr></table>
+- Large boxes (e.g., colored prompt blocks) must close on all four sides, even when split across pages. Each fragment should still look complete.
 
 ## Plots (matplotlib)
 
@@ -89,21 +80,56 @@ These two points are the most frequently repeated feedback. Get these right and 
 >
 > <img src="examples/bad_yaxis_ticks.png" width="700">
 
-- Heatmap colors are hard to get right. See Fig. 8 for a reference.
+- Heatmap colors are hard to get right. See Fig. 7 for a reference.
 
-> **Fig. 8** — Heatmap color scheme reference (red-yellow-green). From [WorldBench](https://arxiv.org/abs/2606.06538).
+> **Fig. 7** — Heatmap color scheme reference (red-yellow-green). From [WorldBench](https://arxiv.org/abs/2606.06538).
 >
 > <img src="examples/heatmap_example.png" width="450">
 
 ## Tables
 
 - Remove all vertical lines in tables. In most cases, the table looks nicer without them. See how Kaiming He's papers never have vertical lines in tables.
+- Give numeric columns the same width, and center both the header and the numbers in each column, so each header sits right above its numbers. A fixed-width centered column does this, e.g., from [MAE](https://arxiv.org/abs/2111.06377): `\newcolumntype{x}[1]{>{\centering\arraybackslash}p{#1pt}}` (with `\usepackage{array}`), then use `x{40}` for each numeric column.
+
+> **Fig. 8** — Everything wrong vs. everything right. **Bad** (left): vertical lines, rows squeezed too tightly, columns of different widths with headers not centered over their numbers, bold headers and a fully bold row, Title Case, inconsistent decimals, and a full-size caption above the table. **Good** (right): no vertical lines, comfortable row spacing, thick rules (`\shline`) under the header and at the bottom, equal-width centered columns, only the best number in bold, one decimal throughout, sentence case, and a smaller caption below the table. Source: [bad](examples/bad_table.tex), [good](examples/good_table.tex).
+>
+> <table><tr>
+> <td><img src="examples/bad_table.png" width="420"></td>
+> <td><img src="examples/good_table.png" width="360"></td>
+> </tr></table>
+
+<details>
+<summary>LaTeX code for the good table</summary>
+
+```latex
+% Uses \tablestyle and \shline (below) and the x column type (above)
+\begin{table}[t]
+{\tablestyle{4pt}{1.1}
+\begin{tabular}{lx{54}x{54}x{54}}
+method & top-1 acc. (\%) & params (M) & FLOPs (G) \\
+\shline
+ResNet-50 & 76.1 & 25.6 & 4.1 \\
+ViT-B & 81.8 & 86.6 & 17.6 \\
+ours & \textbf{83.1} & 28.4 & 4.5 \\
+\shline
+\end{tabular}}
+\caption{Comparison with previous methods on ImageNet.}
+\end{table}
+```
+
+</details>
+
 - For clean spacing, consider these commands from [MAE](https://arxiv.org/abs/2111.06377). `\tablestyle{4pt}{1.05}` sets column padding and row spacing (and centers the table in a small font); `\shline` draws a thicker horizontal line, e.g., under the header.
 
 ```latex
-\newlength\savewidth\newcommand\shline{\noalign{\global\savewidth\arrayrulewidth
+% Thicker horizontal line, e.g., under the header
+\newlength\savewidth
+\newcommand\shline{\noalign{\global\savewidth\arrayrulewidth
   \global\arrayrulewidth 1pt}\hline\noalign{\global\arrayrulewidth\savewidth}}
-\newcommand{\tablestyle}[2]{\setlength{\tabcolsep}{#1}\renewcommand{\arraystretch}{#2}\centering\footnotesize}
+
+% Column padding and row spacing, e.g., \tablestyle{4pt}{1.05}
+\newcommand{\tablestyle}[2]{\setlength{\tabcolsep}{#1}%
+  \renewcommand{\arraystretch}{#2}\centering\footnotesize}
 ```
 
 ## Captions
