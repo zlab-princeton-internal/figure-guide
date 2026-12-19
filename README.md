@@ -14,7 +14,7 @@ By [Zhuang Liu](https://liuzhuang13.github.io/).
 
 ## Font (Most Common Issue)
 
-- **Please use Arial (or Helvetica) for all text in figures** (diagrams, flowcharts, plots, axis labels, etc.). Do not use serif fonts (e.g., Times New Roman) in figures in any case, unless you are intentional about using a different, more good-looking one.
+- **Please use Arial (or Helvetica) for all text in figures** (diagrams, flowcharts, plots, axis labels, etc.). Avoid serif fonts (e.g., Times New Roman) in figures, unless you deliberately choose another clean font.
 - **Check legends, titles, ticks, axis labels, and any other text in figures.** Make sure they are the appropriate size, close to the caption size. The text can be slightly larger than the caption, but must never be much smaller. The most common mistake is text that is way too small. Always check in the compiled PDF at 100% zoom.
 
 These two points are the most frequently repeated feedback. Get these right and most problems go away.
@@ -55,7 +55,7 @@ These two points are the most frequently repeated feedback. Get these right and 
 - Use thin, pure black, borderless, sharp arrows in diagrams (the default thin arrow in PowerPoint/Keynote works well).
 - Text and borders should default to pure black. Gray can be used for secondary elements (when pure black is already the primary color), but do not make gray the darkest color in the figure: it looks like a webpage, not an academic paper. This applies to arrows too: use pure black arrows, not gray. Gray borders and arrows give the figure a webpage aesthetic rather than an academic paper aesthetic.
 - Text inside boxes should fit the box size. Do not leave large gaps on all four sides; at least top/bottom or left/right should be close to the box edges.
-- Do not bold text in diagrams/flowcharts. Bolding does not improve readability; it just looks worse. At most, bold a few specific words for emphasis. Never bold an entire category of text.
+- Do not bold text in diagrams/flowcharts. Bolding does not improve readability. At most, bold a few specific words for emphasis. Never bold an entire category of text.
 - Consider a dark background + white text style for boxes.
 
 > **Fig. 6** — Thin arrows + thin black borders + dark bg with white text + text fitting the box. From [DyT](https://arxiv.org/abs/2503.10622).
@@ -81,9 +81,9 @@ These two points are the most frequently repeated feedback. Get these right and 
 - Consider using this [template](https://colab.research.google.com/drive/1qNRjVUKKWr_9oKR1StkBW4ojTWewuq2W?usp=sharing) for your plots. Pay attention to the way it uses ticks, font sizes, grids, legends, etc. You can change the colors.
 - Line plots and scatter plots should be slightly wider than tall, a landscape rectangle. Avoid squares, and especially avoid portrait orientation (taller than wide).
 - Consider adding faint dashed grid lines as background in line plots for better structure and easier value reading.
-- Bar chart bars must be sharp rectangles. No rounded corners.
+- We recommend sharp rectangles for bars in bar charts (no rounded corners).
 - Iterate on color choices. Do not pick colors casually. Some recommended colors: #483e8c, #1b76d2, #dc8969. Also refer to DyT and MoCo papers for color schemes, and the colored blocks in Fig. 1 (lighten as needed).
-- Y-axis tick values must be round numbers. Do not let matplotlib auto-generate tick values from the data range. Values like 30.3, 71.1, 96.9 look sloppy and unprofessional. Manually set ticks to clean integers (e.g., 30, 50, 70).
+- Y-axis tick values must be round numbers. Do not let matplotlib auto-generate tick values from the data range. Values like 30.3, 71.1, 96.9 are hard to read. Manually set ticks to clean integers (e.g., 30, 50, 70).
 
 > **Bad** — Y-axis ticks are auto-generated decimals (30.3, 50.8, 71.3, etc.).
 >
@@ -111,7 +111,7 @@ These two points are the most frequently repeated feedback. Get these right and 
 - Important figures and tables should have detailed captions. Do not write a one-line or half-line caption for your core results.
 - Pay attention to the spacing between figure and caption, and between caption and body text. This spacing is often too large or too small, so adjust it manually. Once you are aware of this, you will get it right.
 - Captions go below figures and tables, not above. Follow the venue's instructions if they require otherwise.
-- Captions must be visually distinct from body text at a glance. Use `\captionsetup{font=footnotesize}` (or at least `font=small`) so that captions are clearly one or two sizes smaller than body text. When scanning a page, a reader should instantly tell which text is a caption and which is body. If they look the same size, the page feels cluttered and the structure is unclear.
+- Captions should be visually distinct from body text at a glance. Use `\captionsetup{font=footnotesize}` (or at least `font=small`) so that captions are clearly one or two sizes smaller than body text. When scanning a page, a reader should instantly tell which text is a caption and which is body. If they look the same size, the page feels cluttered and the structure is unclear.
 
 ## Layout
 
@@ -132,17 +132,17 @@ These two points are the most frequently repeated feedback. Get these right and 
 
 - Use a variety of figure types: line plots, bar charts, heatmaps, diagrams, etc. Do not use the same type throughout. Table sizes should also vary. Even colorful tables get tiring page after page, so mix in image-heavy figures, qualitative samples, and diagrams. But do not force variety for its own sake; keep it natural.
 - Interleave figures and tables throughout the paper. Do not cluster all figures on one page and all tables on another, or put one big figure at the front and then nothing but tables and plots for the rest. The layout should have rhythm and visual appeal.
-- Never have two consecutive pages without any figure or table. Even one page without a figure/table should be rare.
+- Try to avoid two consecutive pages without any figure or table. Even one page without a figure/table should be rare.
 - See [Cambrian-1](https://arxiv.org/abs/2406.16860) for a good example of figure/table arrangement.
 
 ## Tools & Export
 
 - **Always export figures as PDF** (vector graphics). Never use PNG/JPG for plots. PDF stays sharp when zooming in and text remains selectable.
-- If you make figures with HTML, the PDF must be vector, not raster. A common mistake: rendering HTML to PNG then converting PNG to PDF, which produces a raster PDF that looks blurry when zoomed in. Instead, use Chrome's `--print-to-pdf` flag to generate a true vector PDF, then crop with `pdfcrop`. Example workflow: `chrome --headless --print-to-pdf=out.pdf --no-pdf-header-footer file.html`, then `pdfcrop out.pdf out_cropped.pdf`.
+- If you make figures with HTML, the PDF must be vector, not raster. A common mistake: rendering HTML to PNG then converting PNG to PDF, which produces a raster PDF that looks blurry when zoomed in. Instead, use Chrome's print-to-PDF to generate a true vector PDF.
 - Crop all white space around figures, so paper space is not wasted. Ensure figures utilize all the available width to the left and right (unless you intentionally leave space). In matplotlib, use `plt.savefig(..., bbox_inches='tight')`. For PDF figures from HTML, use `pdfcrop` (part of TeX Live) to automatically trim all white borders.
 
 - Sync Overleaf with Dropbox so that figures you generate locally are automatically synced to Overleaf, with no need to manually drag and upload each time. This saves a lot of time. Setup: [Overleaf-Dropbox sync](https://www.overleaf.com/learn/how-to/Dropbox_Synchronization).
 - Flowcharts and diagrams: for diagrams that can be expressed programmatically (pipelines, flowcharts, architecture overviews), prefer using a coding agent (e.g., Claude Code, Codex) with HTML/CSS or Python over manual tools like PowerPoint/Keynote. Code-based figures are easier to iterate, share, and collaboratively modify: anyone can tweak sizes, colors, and layout without needing the original software. Store the source HTML/Python alongside the PDF in the repo. Fall back to PowerPoint/Keynote for diagrams that require heavy manual arrangement. Do not use Google Slides; the output quality is generally poor.
 - When making diagrams with HTML, avoid the typical AI-generated HTML aesthetic: no bold text, no ALL-CAPS phrases, no gray dividing lines, no gray text. Default to black text and normal capitalization. Maintain an academic paper look.
-- Do not over-rely on AI to directly generate images (e.g., vision generation style figures).
+- Do not over-rely on text-to-image AI models to directly generate images. In many cases, you will find it harder to get it right by prompting than by editing directly.
 - When designing with HTML, propose multiple layout options side-by-side before committing. It is much faster to compare 3–4 parallel designs in one HTML page than to iterate on a single design one tweak at a time. This applies to layout, color schemes, and element positioning.

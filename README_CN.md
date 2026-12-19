@@ -14,7 +14,7 @@ By [Zhuang Liu](https://liuzhuang13.github.io/).
 
 ## 字体（最常见的问题）
 
-- **图中所有文字请使用 Arial（或 Helvetica）**（包括示意图、流程图、plot、坐标轴标签等）。任何情况下都不要在图中使用衬线字体（如 Times New Roman），除非你有意使用其他更美观的字体。
+- **图中所有文字请使用 Arial（或 Helvetica）**（包括示意图、流程图、plot、坐标轴标签等）。避免在图中使用衬线字体（如 Times New Roman），除非你有意选用其他简洁的字体。
 - **检查图中的图例、标题、刻度、坐标轴标签以及其他所有文字。** 大小应与 caption 接近。可以稍大，但绝对不能比 caption 小很多。最常见的问题是字太小，看着非常难受。请在编译后的 PDF 中以 100% 缩放检查。
 
 以上两条是最频繁反复强调的 feedback。搞对这两条，很多问题就不会出现。
@@ -55,7 +55,7 @@ By [Zhuang Liu](https://liuzhuang13.github.io/).
 - 示意图中的箭头用纯黑、细、无边框、锐利的样式（PPT 中的默认细箭头即可）。
 - 文字和边框默认用纯黑色。灰色可以用来表示次要元素（当已经有纯黑作为主色时），但不要一上来最深的颜色就是灰色，会显得像网页而不是学术论文。箭头也一样：用纯黑箭头，不要灰色。
 - 方框中的文字大小要和框的大小匹配。文字不能在框内四面都离边很远，至少上下或左右要贴近框边。
-- 示意图/流程图中的文字一般不要加粗。加粗不会让文字更清晰，只会更丑。最多只对极少数需要强调的词加粗，不要整类文字都加粗。
+- 示意图/流程图中的文字一般不要加粗。加粗不会让文字更清晰。最多只对极少数需要强调的词加粗，不要整类文字都加粗。
 - 配色可以考虑深色底 + 白色文字的风格。
 
 > **Fig. 6** — 细箭头 + 黑色细边框 + 深色底白字 + 文字贴合框大小。From [DyT](https://arxiv.org/abs/2503.10622).
@@ -81,13 +81,13 @@ By [Zhuang Liu](https://liuzhuang13.github.io/).
 - 可以考虑使用这个[模板](https://colab.research.google.com/drive/1qNRjVUKKWr_9oKR1StkBW4ojTWewuq2W?usp=sharing)制作图表。注意它使用刻度、字号、网格、图例等的方式。颜色可以更改。
 - 折线图、scatter plot 等一般应该是宽略大于高的矩形，不要用正方形，更不要高大于宽。微微偏胖一点比较好看。
 - 折线图考虑加很淡的虚线网格作为背景，增加结构感，方便读者读取数值。
-- Y 轴刻度必须是整数。不要让 matplotlib 自动生成刻度值（如 30.3, 71.1, 96.9），手动设置为整数（如 30, 50, 70）。
+- Y 轴刻度必须是整数。不要让 matplotlib 自动生成刻度值（如 30.3, 71.1, 96.9），这样的值很难读。手动设置为整数（如 30, 50, 70）。
 
 > **反例** — Y 轴刻度是自动生成的小数（30.3、50.8、71.3 等）。
 >
 > <img src="examples/bad_yaxis_ticks.png" width="700">
 
-- 柱状图的 bar 一定要用纯粹的矩形，不要用圆角。
+- 柱状图的 bar 推荐用纯粹的矩形，不要用圆角。
 - 配色要反复调整，不要随意选。推荐配色：#483e8c、#1b76d2、#dc8969。也可以参考 DyT 和 MoCo 论文的配色方案，以及 Fig. 1 中的彩色背景块配色（实际使用可适当调浅）。
 - Heatmap 的配色不容易调好，下面是一个可参考的配色方案。
 
@@ -111,7 +111,7 @@ By [Zhuang Liu](https://liuzhuang13.github.io/).
 - 重要的 figure 和 table，caption 一定要足够详细。核心结果的 caption 不能只有一行甚至半行。
 - 注意图与 caption、caption 与正文之间的间距。这个间距经常要么太大要么太小，需要手动调整。只要你 aware 这件事，就会调到合适的距离。
 - 图和表的 caption 放在下方，不要放上方。如果会议明确要求放上方，则按会议要求。
-- Caption 必须与正文在视觉上有明显区分。使用 `\captionsetup{font=footnotesize}`（或至少 `font=small`），让 caption 明显比正文小一两号。扫一眼页面就应该能区分 caption 和正文，否则页面会显得杂乱、结构不清。
+- Caption 应该与正文在视觉上有明显区分。使用 `\captionsetup{font=footnotesize}`（或至少 `font=small`），让 caption 明显比正文小一两号。扫一眼页面就应该能区分 caption 和正文，否则页面会显得杂乱、结构不清。
 
 ## 布局
 
@@ -132,17 +132,17 @@ By [Zhuang Liu](https://liuzhuang13.github.io/).
 
 - 图表类型要有 variety：折线图、柱状图、heatmap、示意图等混合使用，不要全是同一种。表格大小也应有些变化。即使是彩色的表格连续看也会疲劳，要混合图片、qualitative samples、示意图等。但不要为了变化而强行变化，自然为主。
 - 图和表在论文中要穿插分布，不要某一页全是图、另一页全是表，也不要开头一个大图，后面全是表格和折线图。整体要有节奏感和美感。
-- 绝对不能有连续两页没有任何图表。一页没有图表的情况也要尽量少。
+- 尽量避免连续两页没有任何图表。一页没有图表的情况也要尽量少。
 - 可参考 [Cambrian-1](https://arxiv.org/abs/2406.16860) 等论文的图表编排。
 
 ## 工具与导出
 
 - **所有图表导出为 PDF**（矢量图），不要用 PNG/JPG。放大不模糊，文字可选中。
-- 如果用 HTML 制作图，PDF 必须是矢量的，不能是光栅的。常见错误：HTML 渲染成 PNG 再转 PDF，放大会模糊。正确做法：用 Chrome 的 `--print-to-pdf` 生成真正的矢量 PDF，再用 `pdfcrop` 裁边。示例：`chrome --headless --print-to-pdf=out.pdf --no-pdf-header-footer file.html`，然后 `pdfcrop out.pdf out_cropped.pdf`。
+- 如果用 HTML 制作图，PDF 必须是矢量的，不能是光栅的。常见错误：HTML 渲染成 PNG 再转 PDF，放大会模糊。正确做法：用 Chrome 的打印成 PDF 功能生成真正的矢量 PDF。
 - 裁掉所有白边，避免浪费论文空间。确保图片充分利用左右两侧的可用宽度（除非你有意留白）。matplotlib 中使用 `plt.savefig(..., bbox_inches='tight')`。HTML 生成的 PDF 用 `pdfcrop`（TeX Live 自带）自动裁边。
 
 - 用 Dropbox 同步 Overleaf，这样你在本地生成的图会自动同步到 Overleaf，不用每次手动拖拽上传。这会节省大量时间。设置方法见 [Overleaf-Dropbox sync](https://www.overleaf.com/learn/how-to/Dropbox_Synchronization)。
 - 流程图和示意图：可以用代码（HTML/CSS 或 Python）通过 coding agent（例如 Claude Code、Codex）制作和迭代，方便协作和版本管理。代码源文件和 PDF 一起存到 repo。也可以用 PowerPoint 或 Keynote 手动制作。不要用 Google Slides，出图质量一般不好。
 - 用 HTML 做图时，注意避免 AI 生成 HTML 的典型风格：不要使用粗体文字、全大写短语、灰色分隔线、灰色文字。文字默认用黑色，使用普通大小写，保持学术论文的视觉风格。
-- 不要过度依赖 AI 直接生成图片（如 vision generation 类的图）。
+- 不要过度依赖文生图的 AI 模型直接生成图片。很多时候你会发现，靠 prompting 把图调对，比直接手动修改更难。
 - 用 HTML 设计时，先并排提出多个布局方案再做选择。在一个 HTML 页面中同时展示 3-4 个平行方案来比较，比每次只改一点要快得多。这适用于布局、配色和元素位置。
