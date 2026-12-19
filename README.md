@@ -4,7 +4,7 @@ Zhuang Liu Lab @ Princeton University · By [Zhuang Liu](https://liuzhuang13.git
 
 [中文版](README_CN.md)
 
-**Related**: [Writing Guide](https://github.com/zlab-princeton-internal/writing-guide) · [AI Paper Checking](https://github.com/zlab-princeton-internal/ai-paper-checking) · [Peer Review System](https://github.com/zlab-princeton-internal/peer-review) · [Writing Self-Review](https://github.com/zlab-princeton-internal/paper-rating)
+**Related**: [Writing Guide](https://github.com/zlab-princeton-internal/writing-guide)
 
 > This guide was originally intended for our group members. Others are welcome to adopt or adapt it.
 
