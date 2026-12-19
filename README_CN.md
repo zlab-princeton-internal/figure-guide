@@ -28,8 +28,7 @@ By [Zhuang Liu](https://liuzhuang13.github.io/).
 >
 > <img src="examples/colorbox_example.png" width="700">
 
-- 如果你的方法足够简单，考虑加一个伪代码或真实代码（如 PyTorch）来描述核心算法。这对 clarity 很有帮助。
-- 方法简单时用真实代码，概念性的用伪代码。
+- 考虑加一段伪代码来描述核心算法。这对 clarity 很有帮助。方法简单时甚至可以直接用真实代码（如 PyTorch）；伪代码几乎总能让方法更清楚。
 
 > **Fig. 2** — 直接用 PyTorch 代码描述算法，几行就说清楚了。From [Wanda](https://arxiv.org/abs/2306.11695).
 >
@@ -131,9 +130,8 @@ By [Zhuang Liu](https://liuzhuang13.github.io/).
 
 ## 多样性与节奏
 
-- 图表类型要有 variety：折线图、柱状图、heatmap、示意图等混合使用，不要全是同一种。表格大小也应有些变化。但不要为了变化而强行变化，自然为主。
-- 图和表在论文中要穿插分布，不要某一页全是图、另一页全是表。整体要有节奏感和美感。
-- 不同类型的视觉元素要穿插全文。不要开头一个大图，后面全是表格和折线图。即使是彩色的表格连续看也会疲劳，要混合图片、qualitative samples、示意图等。
+- 图表类型要有 variety：折线图、柱状图、heatmap、示意图等混合使用，不要全是同一种。表格大小也应有些变化。即使是彩色的表格连续看也会疲劳，要混合图片、qualitative samples、示意图等。但不要为了变化而强行变化，自然为主。
+- 图和表在论文中要穿插分布，不要某一页全是图、另一页全是表，也不要开头一个大图，后面全是表格和折线图。整体要有节奏感和美感。
 - 绝对不能有连续两页没有任何图表。一页没有图表的情况也要尽量少。
 - 可参考 [Cambrian-1](https://arxiv.org/abs/2406.16860) 等论文的图表编排。
 
@@ -145,6 +143,6 @@ By [Zhuang Liu](https://liuzhuang13.github.io/).
 
 - 用 Dropbox 同步 Overleaf，这样你在本地生成的图会自动同步到 Overleaf，不用每次手动拖拽上传。这会节省大量时间。设置方法见 [Overleaf-Dropbox sync](https://www.overleaf.com/learn/how-to/Dropbox_Synchronization)。
 - 流程图和示意图：可以用代码（HTML/CSS 或 Python）通过 coding agent（例如 Claude Code、Codex）制作和迭代，方便协作和版本管理。代码源文件和 PDF 一起存到 repo。也可以用 PowerPoint 或 Keynote 手动制作。不要用 Google Slides，出图质量一般不好。
-- Pipeline/diagram 类的图也可以考虑用 HTML 制作（通过 prompting 修改会更方便），但注意避免典型的 HTML 风格：不要使用粗体文字、全大写短语、灰色分隔线、灰色文字。文字默认用黑色，使用普通大小写，保持学术论文的视觉风格。
+- 用 HTML 做图时，注意避免 AI 生成 HTML 的典型风格：不要使用粗体文字、全大写短语、灰色分隔线、灰色文字。文字默认用黑色，使用普通大小写，保持学术论文的视觉风格。
 - 不要过度依赖 AI 直接生成图片（如 vision generation 类的图）。
 - 用 HTML 设计时，先并排提出多个布局方案再做选择。在一个 HTML 页面中同时展示 3-4 个平行方案来比较，比每次只改一点要快得多。这适用于布局、配色和元素位置。

@@ -28,8 +28,7 @@ These two points are the most frequently repeated feedback. Get these right and 
 >
 > <img src="examples/colorbox_example.png" width="700">
 
-- If your method is simple enough, consider including pseudocode or real code (e.g., PyTorch) to describe the core algorithm. This greatly helps clarity.
-- Use real code when the method is simple; use pseudocode for more conceptual descriptions.
+- Consider including pseudocode to describe the core algorithm. This greatly helps clarity. You can even use real code (e.g., PyTorch) when the method is simple; you can almost always use pseudocode to make the method more clear.
 
 > **Fig. 2** — A few lines of PyTorch code explain the entire algorithm. From [Wanda](https://arxiv.org/abs/2306.11695).
 >
@@ -131,9 +130,8 @@ These two points are the most frequently repeated feedback. Get these right and 
 
 ## Variety & Rhythm
 
-- Use a variety of figure types: line plots, bar charts, heatmaps, diagrams, etc. Do not use the same type throughout. Table sizes should also vary. But do not force variety for its own sake; keep it natural.
-- Interleave figures and tables throughout the paper. Do not cluster all figures on one page and all tables on another. The layout should have rhythm and visual appeal.
-- Spread different types of visual content across the paper. Do not put one big figure at the front and then nothing but tables and plots for the rest. Even colorful tables get tiring page after page, so mix in image-heavy figures, qualitative samples, and diagrams throughout.
+- Use a variety of figure types: line plots, bar charts, heatmaps, diagrams, etc. Do not use the same type throughout. Table sizes should also vary. Even colorful tables get tiring page after page, so mix in image-heavy figures, qualitative samples, and diagrams. But do not force variety for its own sake; keep it natural.
+- Interleave figures and tables throughout the paper. Do not cluster all figures on one page and all tables on another, or put one big figure at the front and then nothing but tables and plots for the rest. The layout should have rhythm and visual appeal.
 - Never have two consecutive pages without any figure or table. Even one page without a figure/table should be rare.
 - See [Cambrian-1](https://arxiv.org/abs/2406.16860) for a good example of figure/table arrangement.
 
@@ -145,6 +143,6 @@ These two points are the most frequently repeated feedback. Get these right and 
 
 - Sync Overleaf with Dropbox so that figures you generate locally are automatically synced to Overleaf, with no need to manually drag and upload each time. This saves a lot of time. Setup: [Overleaf-Dropbox sync](https://www.overleaf.com/learn/how-to/Dropbox_Synchronization).
 - Flowcharts and diagrams: for diagrams that can be expressed programmatically (pipelines, flowcharts, architecture overviews), prefer using a coding agent (e.g., Claude Code, Codex) with HTML/CSS or Python over manual tools like PowerPoint/Keynote. Code-based figures are easier to iterate, share, and collaboratively modify: anyone can tweak sizes, colors, and layout without needing the original software. Store the source HTML/Python alongside the PDF in the repo. Fall back to PowerPoint/Keynote for diagrams that require heavy manual arrangement. Do not use Google Slides; the output quality is generally poor.
-- Pipeline/diagram figures can also be made with HTML (easier to iterate via prompting), but avoid the typical HTML aesthetic: no bold text, no ALL-CAPS phrases, no gray dividing lines, no gray text. Default to black text and normal capitalization. Maintain an academic paper look.
+- When making diagrams with HTML, avoid the typical AI-generated HTML aesthetic: no bold text, no ALL-CAPS phrases, no gray dividing lines, no gray text. Default to black text and normal capitalization. Maintain an academic paper look.
 - Do not over-rely on AI to directly generate images (e.g., vision generation style figures).
 - When designing with HTML, propose multiple layout options side-by-side before committing. It is much faster to compare 3–4 parallel designs in one HTML page than to iterate on a single design one tweak at a time. This applies to layout, color schemes, and element positioning.
