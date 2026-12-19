@@ -43,11 +43,7 @@ By [Zhuang Liu](https://liuzhuang13.github.io/).
 >
 > <img src="examples/moco_fig1.png" width="300">
 
-> **Fig. 4** — 三种方法并排对比，结构一致，差异一目了然，每个子图单独读也很容易理解。From [MoCo](https://arxiv.org/abs/1911.05722).
->
-> <img src="examples/moco_fig2.png" width="700">
-
-> **Fig. 5** — 左右对比，用具体数字演示两种方法的差异，一看就懂。From [Wanda](https://arxiv.org/abs/2306.11695).
+> **Fig. 4** — 左右对比，用具体数字演示两种方法的差异，一看就懂。From [Wanda](https://arxiv.org/abs/2306.11695).
 >
 > <img src="examples/wanda_fig1.png" width="700">
 
@@ -58,7 +54,7 @@ By [Zhuang Liu](https://liuzhuang13.github.io/).
 - 示意图/流程图中的文字一般不要加粗。加粗不会让文字更清晰。最多只对极少数需要强调的词加粗，不要整类文字都加粗。
 - 配色可以考虑深色底 + 白色文字的风格。
 
-> **Fig. 6** — 细箭头 + 黑色细边框 + 深色底白字 + 文字贴合框大小。From [DyT](https://arxiv.org/abs/2503.10622).
+> **Fig. 5** — 细箭头 + 黑色细边框 + 深色底白字 + 文字贴合框大小。From [DyT](https://arxiv.org/abs/2503.10622).
 >
 > <img src="examples/dyt_diagram.png" width="500">
 
@@ -68,30 +64,29 @@ By [Zhuang Liu](https://liuzhuang13.github.io/).
 
 ## Plot（matplotlib）
 
-- Plot 默认使用 matplotlib。
-- 可以考虑使用这个[模板](https://colab.research.google.com/drive/1qNRjVUKKWr_9oKR1StkBW4ojTWewuq2W?usp=sharing)制作图表。注意它使用刻度、字号、网格、图例等的方式。颜色可以更改。
+- Plot 可以考虑使用 matplotlib。
+- 可以考虑使用这个[模板](https://colab.research.google.com/drive/1qNRjVUKKWr_9oKR1StkBW4ojTWewuq2W?usp=sharing)制作图表。注意它使用刻度、字号、网格、图例等的方式。你可以按自己的需要和喜好修改。
+
+> **Fig. 6** — 用模板做出来的图：横向矩形、刻度是整齐的数值、淡淡的虚线网格、文字大而清晰。From [Wanda](https://arxiv.org/abs/2306.11695).
+>
+> <img src="examples/plot_template.png" width="350">
+
 - 折线图、scatter plot 等一般应该是宽略大于高的矩形，不要用正方形，更不要高大于宽。微微偏胖一点比较好看。
 - 折线图考虑加很淡的虚线网格作为背景，增加结构感，方便读者读取数值。
 - Y 轴刻度必须是整数。不要让 matplotlib 自动生成刻度值（如 30.3, 71.1, 96.9），这样的值很难读。手动设置为整数（如 30, 50, 70）。
 
-> **反例** — Y 轴刻度是自动生成的小数（30.3、50.8、71.3 等）。
->
-> <img src="examples/bad_yaxis_ticks.png" width="700">
-
 - 柱状图的 bar 推荐用纯粹的矩形，不要用圆角。
 - 配色要反复调整，不要随意选。推荐配色：#483e8c、#1b76d2、#dc8969。也可以参考 DyT 和 MoCo 论文的配色方案，以及 Fig. 1 中的彩色背景块配色（实际使用可适当调浅）。
-- Heatmap 的配色不容易调好，下面是一个可参考的配色方案。
-
-> **Fig. 7** — Heatmap 配色参考（红黄绿方案）。From [WorldBench](https://arxiv.org/abs/2606.06538).
->
-> <img src="examples/heatmap_example.png" width="450">
+- Heatmap 的配色不容易调好。避免红绿配色，色弱读者很难分辨；可以考虑蓝橙配色。
 
 ## 表格
 
 - 表格去掉所有竖线。大多数情况下表格不带竖线更好看。参考 Kaiming He 的论文，他的表格从不使用竖线。
-- 数字列设成一样的宽度，并且每列的表头和数字都居中，让表头正好在数字的正上方。用固定宽度、居中的列就能做到，例如 [MAE](https://arxiv.org/abs/2111.06377) 里的 `\newcolumntype{x}[1]{>{\centering\arraybackslash}p{#1pt}}`（配合 `\usepackage{array}`），然后每个数字列用 `x{40}`。
+- 行与行之间要留够空间，不要挤在一起。
+- 数字列设成一样的宽度，每列表头在数字正上方居中。
+- 只加粗每列最好的结果，不要整行或表头都加粗。
 
-> **Fig. 8** — 全错 vs. 全对。**反例**（左）：有竖线；行与行之间太紧；各列宽度不一，表头没有对准数字；表头和整行都加粗；每个词首字母大写；小数位数不统一；caption 在表格上方，而且和正文一样大。**正例**（右）：没有竖线；行距舒展；表头下方和底部用粗横线（`\shline`）；数字列等宽、居中；只有最好的结果加粗；统一保留一位小数；只大写该大写的；caption 在表格下方，字号更小。源文件：[反例](examples/bad_table.tex)、[正例](examples/good_table.tex)。
+> **Fig. 7** — 全错 vs. 全对。左边的表格违反了上面这些规则（以及 caption 和数字的规则），右边的表格都做到了。源文件：[反例](examples/bad_table.tex)、[正例](examples/good_table.tex)。
 >
 > <table><tr>
 > <td><img src="examples/bad_table.png" width="420"></td>
@@ -102,7 +97,7 @@ By [Zhuang Liu](https://liuzhuang13.github.io/).
 <summary>正例表格的 LaTeX 代码</summary>
 
 ```latex
-% 用到下面的 \tablestyle、\shline 和上面的 x 列类型
+% 用到下面的 x 列类型、\tablestyle 和 \shline
 \begin{table}[t]
 {\tablestyle{4pt}{1.1}
 \begin{tabular}{lx{54}x{54}x{54}}
@@ -119,9 +114,13 @@ ours & \textbf{83.1} & 28.4 & 4.5 \\
 
 </details>
 
-- 想让表格间距更整齐，可以考虑 [MAE](https://arxiv.org/abs/2111.06377) 里的这两个命令。`\tablestyle{4pt}{1.05}` 设置列间距和行距（同时居中、用小号字体）；`\shline` 画一条更粗的横线，例如放在表头下面。
+- 想让表格间距更整齐，可以考虑 [MAE](https://arxiv.org/abs/2111.06377) 里的这些命令。`x` 列类型给出固定宽度、居中的列，例如 `x{40}`；`\tablestyle{4pt}{1.05}` 设置列间距和行距（同时居中、用小号字体）；`\shline` 画一条更粗的横线，例如放在表头下面。
 
 ```latex
+% 固定宽度、居中的列，例如 x{40}
+\usepackage{array}
+\newcolumntype{x}[1]{>{\centering\arraybackslash}p{#1pt}}
+
 % 更粗的横线，例如放在表头下面
 \newlength\savewidth
 \newcommand\shline{\noalign{\global\savewidth\arrayrulewidth
@@ -148,11 +147,6 @@ ours & \textbf{83.1} & 28.4 & 4.5 \\
 - 所有图表在正文中至少引用一次。
 - 并排的两张图，中间的间隙要相对于页面居中（或接近居中）。不要因为左图有 y 轴 label/ticks 就把整体往右挤，宁可右边留白或把图缩小一点，保持视觉对称。如果有总标题（caption），也要相对页面居中。
 - 并排子图要注意垂直对齐：左右两图包括标题、标注在内的整体视觉重心要平齐。设计时尽量让左右两图的结构一致（都有上方标题，或都没有），避免一边有标题一边没有导致难以对齐。如果 caption 是分开的（如 (a) 和 (b)），caption 的第一行要对齐，行数也尽量接近。
-- 避免在页面顶部放一张窄/稀疏的小图，两侧留大片空白。如果一张图不能填满栏宽或页宽，要么用 wrapfigure 嵌在文字旁边，要么放在页面中部有上下文环绕的位置。
-
-> **反例** — 页面顶部一个窄图，两侧大片空白。
->
-> <img src="examples/bad_sparse_figure.png" width="700">
 
 ## 多样性与节奏
 

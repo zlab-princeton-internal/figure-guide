@@ -43,11 +43,7 @@ These two points are the most frequently repeated feedback. Get these right and 
 >
 > <img src="examples/moco_fig1.png" width="300">
 
-> **Fig. 4** — Three methods side by side, consistent structure, differences obvious at a glance. From [MoCo](https://arxiv.org/abs/1911.05722).
->
-> <img src="examples/moco_fig2.png" width="700">
-
-> **Fig. 5** — Left-right comparison with concrete numbers, instantly understandable. From [Wanda](https://arxiv.org/abs/2306.11695).
+> **Fig. 4** — Left-right comparison with concrete numbers, instantly understandable. From [Wanda](https://arxiv.org/abs/2306.11695).
 >
 > <img src="examples/wanda_fig1.png" width="700">
 
@@ -58,7 +54,7 @@ These two points are the most frequently repeated feedback. Get these right and 
 - Do not bold text in diagrams/flowcharts. Bolding does not improve readability. At most, bold a few specific words for emphasis. Never bold an entire category of text.
 - Consider a dark background + white text style for boxes.
 
-> **Fig. 6** — Thin arrows + thin black borders + dark bg with white text + text fitting the box. From [DyT](https://arxiv.org/abs/2503.10622).
+> **Fig. 5** — Thin arrows + thin black borders + dark bg with white text + text fitting the box. From [DyT](https://arxiv.org/abs/2503.10622).
 >
 > <img src="examples/dyt_diagram.png" width="500">
 
@@ -68,30 +64,29 @@ These two points are the most frequently repeated feedback. Get these right and 
 
 ## Plots (matplotlib)
 
-- Use matplotlib for plots by default.
-- Consider using this [template](https://colab.research.google.com/drive/1qNRjVUKKWr_9oKR1StkBW4ojTWewuq2W?usp=sharing) for your plots. Pay attention to the way it uses ticks, font sizes, grids, legends, etc. You can change the colors.
+- Consider using matplotlib for plots.
+- Consider using this [template](https://colab.research.google.com/drive/1qNRjVUKKWr_9oKR1StkBW4ojTWewuq2W?usp=sharing) for your plots. Pay attention to the way it uses ticks, font sizes, grids, legends, etc. You can change things based on your needs and preferences.
+
+> **Fig. 6** — A plot made with the template: landscape shape, round tick values, faint dashed grid, and large, readable text. From [Wanda](https://arxiv.org/abs/2306.11695).
+>
+> <img src="examples/plot_template.png" width="350">
+
 - Line plots and scatter plots should be slightly wider than tall, a landscape rectangle. Avoid squares, and especially avoid portrait orientation (taller than wide).
 - Consider adding faint dashed grid lines as background in line plots for better structure and easier value reading.
 - We recommend sharp rectangles for bars in bar charts (no rounded corners).
 - Iterate on color choices. Do not pick colors casually. Some recommended colors: #483e8c, #1b76d2, #dc8969. Also refer to DyT and MoCo papers for color schemes, and the colored blocks in Fig. 1 (lighten as needed).
 - Y-axis tick values must be round numbers. Do not let matplotlib auto-generate tick values from the data range. Values like 30.3, 71.1, 96.9 are hard to read. Manually set ticks to clean integers (e.g., 30, 50, 70).
 
-> **Bad** — Y-axis ticks are auto-generated decimals (30.3, 50.8, 71.3, etc.).
->
-> <img src="examples/bad_yaxis_ticks.png" width="700">
-
-- Heatmap colors are hard to get right. See Fig. 7 for a reference.
-
-> **Fig. 7** — Heatmap color scheme reference (red-yellow-green). From [WorldBench](https://arxiv.org/abs/2606.06538).
->
-> <img src="examples/heatmap_example.png" width="450">
+- Heatmap colors are hard to get right. Avoid red-green color schemes, which are hard to tell apart for color-blind readers; consider blue-orange instead.
 
 ## Tables
 
 - Remove all vertical lines in tables. In most cases, the table looks nicer without them. See how Kaiming He's papers never have vertical lines in tables.
-- Give numeric columns the same width, and center both the header and the numbers in each column, so each header sits right above its numbers. A fixed-width centered column does this, e.g., from [MAE](https://arxiv.org/abs/2111.06377): `\newcolumntype{x}[1]{>{\centering\arraybackslash}p{#1pt}}` (with `\usepackage{array}`), then use `x{40}` for each numeric column.
+- Leave enough space between rows. Do not squeeze them.
+- Give numeric columns the same width, and center each header above its numbers.
+- Bold only the best result in each column, not whole rows or headers.
 
-> **Fig. 8** — Everything wrong vs. everything right. **Bad** (left): vertical lines, rows squeezed too tightly, columns of different widths with headers not centered over their numbers, bold headers and a fully bold row, Title Case, inconsistent decimals, and a full-size caption above the table. **Good** (right): no vertical lines, comfortable row spacing, thick rules (`\shline`) under the header and at the bottom, equal-width centered columns, only the best number in bold, one decimal throughout, sentence case, and a smaller caption below the table. Source: [bad](examples/bad_table.tex), [good](examples/good_table.tex).
+> **Fig. 7** — Everything wrong vs. everything right. The left table breaks the rules above (and the caption and number rules); the right table follows them. Source: [bad](examples/bad_table.tex), [good](examples/good_table.tex).
 >
 > <table><tr>
 > <td><img src="examples/bad_table.png" width="420"></td>
@@ -102,7 +97,7 @@ These two points are the most frequently repeated feedback. Get these right and 
 <summary>LaTeX code for the good table</summary>
 
 ```latex
-% Uses \tablestyle and \shline (below) and the x column type (above)
+% Uses the x column type, \tablestyle, and \shline (below)
 \begin{table}[t]
 {\tablestyle{4pt}{1.1}
 \begin{tabular}{lx{54}x{54}x{54}}
@@ -119,9 +114,13 @@ ours & \textbf{83.1} & 28.4 & 4.5 \\
 
 </details>
 
-- For clean spacing, consider these commands from [MAE](https://arxiv.org/abs/2111.06377). `\tablestyle{4pt}{1.05}` sets column padding and row spacing (and centers the table in a small font); `\shline` draws a thicker horizontal line, e.g., under the header.
+- For clean spacing, consider these commands from [MAE](https://arxiv.org/abs/2111.06377). The `x` column type gives a fixed-width centered column, e.g., `x{40}`; `\tablestyle{4pt}{1.05}` sets column padding and row spacing (and centers the table in a small font); `\shline` draws a thicker horizontal line, e.g., under the header.
 
 ```latex
+% Fixed-width centered column, e.g., x{40}
+\usepackage{array}
+\newcolumntype{x}[1]{>{\centering\arraybackslash}p{#1pt}}
+
 % Thicker horizontal line, e.g., under the header
 \newlength\savewidth
 \newcommand\shline{\noalign{\global\savewidth\arrayrulewidth
@@ -148,11 +147,6 @@ ours & \textbf{83.1} & 28.4 & 4.5 \\
 - All figures and tables must be referenced at least once in the text.
 - Side-by-side figures: the gap between them should be centered on the page (or close to it). Do not let y-axis labels/ticks push everything to the right. Shrink the figures or leave whitespace on the right to maintain visual symmetry. If there is an overall caption, it should also be centered on the page.
 - Vertically align side-by-side subfigures: the overall visual center of gravity (including titles and labels) should appear level. Design subfigures with consistent structure (both have titles on top, or neither does). If captions are separate ((a) and (b)), their first lines must align, and the number of caption lines should be similar.
-- Avoid placing a narrow/sparse figure at the top of a page with large whitespace on both sides. If a figure does not fill the column or page width, it leaves awkward empty space, especially noticeable at the top of a page. Either use `wrapfigure` to embed it alongside text, or place it in the middle of the page with text above and below.
-
-> **Bad** — A narrow figure at the top of the page with large whitespace on both sides.
->
-> <img src="examples/bad_sparse_figure.png" width="700">
 
 ## Variety & Rhythm
 
