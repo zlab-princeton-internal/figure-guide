@@ -6,7 +6,7 @@ By [Zhuang Liu](https://liuzhuang13.github.io/).
 
 **相关**: [Writing Guide](https://github.com/zlab-princeton-internal/writing-guide) · [AI Paper Checking](https://github.com/zlab-princeton-internal/ai-paper-checking) · [Peer Review System](https://github.com/zlab-princeton-internal/peer-review) · [Writing Self-Review](https://github.com/zlab-princeton-internal/paper-rating)
 
-> 本指南面向 [Zhuang Liu](https://liuzhuang13.github.io/) 组内成员。欢迎其他人参考或改编使用。
+> 本指南最初是写给 [Zhuang Liu](https://liuzhuang13.github.io/) 组内成员的。欢迎其他人参考或改编使用。
 
 ## 总则
 
@@ -64,7 +64,14 @@ By [Zhuang Liu](https://liuzhuang13.github.io/).
 
 ## 表格
 
-- 表格去掉所有竖线。大多数情况下表格不带竖线更好看。参考 *Kaiming* 的论文——他的表格从不使用竖线。
+- 表格去掉所有竖线。大多数情况下表格不带竖线更好看。参考 *Kaiming* 的论文，他的表格从不使用竖线。
+- 想让表格间距更整齐，可以考虑 [MAE](https://arxiv.org/abs/2111.06377) 里的这两个命令。`\tablestyle{4pt}{1.05}` 设置列间距和行距（同时居中、用小号字体）；`\shline` 画一条更粗的横线，例如放在表头下面。
+
+```latex
+\newlength\savewidth\newcommand\shline{\noalign{\global\savewidth\arrayrulewidth
+  \global\arrayrulewidth 1pt}\hline\noalign{\global\arrayrulewidth\savewidth}}
+\newcommand{\tablestyle}[2]{\setlength{\tabcolsep}{#1}\renewcommand{\arraystretch}{#2}\centering\footnotesize}
+```
 
 ## 示意图 / Teaser
 

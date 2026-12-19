@@ -6,7 +6,7 @@ By [Zhuang Liu](https://liuzhuang13.github.io/).
 
 **Related**: [Writing Guide](https://github.com/zlab-princeton-internal/writing-guide) · [AI Paper Checking](https://github.com/zlab-princeton-internal/ai-paper-checking) · [Peer Review System](https://github.com/zlab-princeton-internal/peer-review) · [Writing Self-Review](https://github.com/zlab-princeton-internal/paper-rating)
 
-> This guide is intended for [Zhuang Liu](https://liuzhuang13.github.io/)'s group members. Others are welcome to adopt or adapt it for their own use.
+> This guide was originally intended for [Zhuang Liu](https://liuzhuang13.github.io/)'s group members. Others are welcome to adopt or adapt it.
 
 ## General Principle
 
@@ -65,6 +65,13 @@ These two points are the most frequently repeated feedback. Get these right and 
 ## Tables
 
 - **Remove all vertical lines in tables.** In most cases, the table looks nicer without them. Look at how *Kaiming*'s papers never have vertical lines in tables.
+- For clean spacing, consider these commands from [MAE](https://arxiv.org/abs/2111.06377). `\tablestyle{4pt}{1.05}` sets column padding and row spacing (and centers the table in a small font); `\shline` draws a thicker horizontal line, e.g., under the header.
+
+```latex
+\newlength\savewidth\newcommand\shline{\noalign{\global\savewidth\arrayrulewidth
+  \global\arrayrulewidth 1pt}\hline\noalign{\global\arrayrulewidth\savewidth}}
+\newcommand{\tablestyle}[2]{\setlength{\tabcolsep}{#1}\renewcommand{\arraystretch}{#2}\centering\footnotesize}
+```
 
 ## Diagrams & Teasers
 
